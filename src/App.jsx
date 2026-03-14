@@ -76,27 +76,12 @@ const DEFAULT_CONTENT = {
     },
   ],
   gallery: [
-    {
-      id: 1,
-      title: "South Indian Bridal",
-      tag: "Bridal",
-      placeholder: "bg1",
-    },
+    { id: 1, title: "South Indian Bridal", tag: "Bridal", placeholder: "bg1" },
     { id: 2, title: "Reception Glam", tag: "Reception", placeholder: "bg2" },
     { id: 3, title: "Mehendi Dewy", tag: "Mehendi", placeholder: "bg3" },
     { id: 4, title: "Airbrush Finish", tag: "Airbrush", placeholder: "bg4" },
-    {
-      id: 5,
-      title: "North Indian Bridal",
-      tag: "Bridal",
-      placeholder: "bg5",
-    },
-    {
-      id: 6,
-      title: "Classic Updo",
-      tag: "Hair",
-      placeholder: "bg6",
-    },
+    { id: 5, title: "North Indian Bridal", tag: "Bridal", placeholder: "bg5" },
+    { id: 6, title: "Classic Updo", tag: "Hair", placeholder: "bg6" },
   ],
   testimonials: [
     {
@@ -171,10 +156,6 @@ const DEFAULT_CONTENT = {
   ],
 };
 
-// ── Utility ────────────────────────────────────────────────────────────
-const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-
-// placeholder gradient swatches for gallery cards (no real images needed)
 const GALLERY_GRADIENTS = [
   "linear-gradient(135deg,#4a2c2a,#c9a96e)",
   "linear-gradient(135deg,#1a1a2e,#c9a96e)",
@@ -186,9 +167,6 @@ const GALLERY_GRADIENTS = [
   "linear-gradient(135deg,#1a0d2e,#c090e8)",
 ];
 
-// ══════════════════════════════════════════════════════════════════════
-//  MAIN APP
-// ══════════════════════════════════════════════════════════════════════
 export default function App() {
   const [content, setContent] = useState(() => {
     try {
@@ -229,58 +207,47 @@ export default function App() {
         ::-webkit-scrollbar-track { background: var(--bg); }
         ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
 
-        /* nav */
         .site-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 0 5vw;
           display: flex; align-items: center; justify-content: space-between; height: 68px;
           background: linear-gradient(to bottom, rgba(13,11,9,.96) 0%, rgba(13,11,9,0) 100%);
           backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
         .site-nav .logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: .08em; color: var(--gold); text-decoration: none; }
         .site-nav ul { list-style: none; display: flex; gap: 2rem; }
-        .site-nav ul a { color: var(--muted); text-decoration: none; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
-          transition: color .2s; }
+        .site-nav ul a { color: var(--muted); text-decoration: none; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
         .site-nav ul a:hover { color: var(--gold); }
         .nav-admin-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold);
           padding: .35rem .9rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
           cursor: pointer; transition: all .2s; border-radius: 2px; }
         .nav-admin-btn:hover { background: var(--gold); color: var(--bg); }
 
-        /* hero */
         .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
           text-align: center; position: relative; overflow: hidden; padding: 120px 5vw 80px; }
         .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,.08) 0%, transparent 70%); pointer-events: none; }
-        .hero-ornament { font-size: 5rem; opacity: .12; position: absolute; }
-        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 400; line-height: 1;
-          color: var(--text); letter-spacing: -.01em; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 400; line-height: 1; color: var(--text); letter-spacing: -.01em; }
         .hero h1 em { font-style: italic; color: var(--gold); }
-        .hero p { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--muted);
-          margin: 1.5rem 0 2.5rem; letter-spacing: .04em; font-style: italic; }
+        .hero p.tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--muted); margin: 1.5rem 0 2.5rem; letter-spacing: .04em; font-style: italic; }
         .hero-cta { display: inline-block; border: 1px solid var(--gold); color: var(--gold); padding: .9rem 2.5rem;
-          text-decoration: none; letter-spacing: .15em; font-size: .8rem; text-transform: uppercase;
-          transition: all .3s; }
+          text-decoration: none; letter-spacing: .15em; font-size: .8rem; text-transform: uppercase; transition: all .3s; }
         .hero-cta:hover { background: var(--gold); color: var(--bg); }
         .hero-scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
           display: flex; flex-direction: column; align-items: center; gap: .5rem; opacity: .4; font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; }
         .hero-scroll-hint span { width: 1px; height: 40px; background: var(--gold); animation: scrollLine 2s ease-in-out infinite; }
         @keyframes scrollLine { 0%,100%{opacity:.2;transform:scaleY(.5)} 50%{opacity:1;transform:scaleY(1)} }
 
-        /* sections */
         section { padding: 100px 5vw; }
         .section-label { font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: .75rem; }
         .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.1; }
         .section-title em { font-style: italic; color: var(--gold); }
         .section-divider { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem 0 3rem; }
 
-        /* services */
         .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5px; background: var(--border); border: 1px solid var(--border); }
-        .service-card { background: var(--card); padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem;
-          transition: background .25s; }
+        .service-card { background: var(--card); padding: 2.5rem; display: flex; flex-direction: column; gap: 1rem; transition: background .25s; }
         .service-card:hover { background: #241e16; }
         .service-icon { font-size: 2rem; }
         .service-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; }
         .service-price { font-size: .85rem; color: var(--gold); letter-spacing: .06em; font-weight: 500; }
         .service-desc { font-size: .88rem; color: var(--muted); line-height: 1.7; }
 
-        /* gallery */
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px; }
         .gallery-item { aspect-ratio: 3/4; position: relative; overflow: hidden; cursor: pointer; }
         .gallery-item:nth-child(3n+2) { aspect-ratio: 3/5; }
@@ -292,17 +259,14 @@ export default function App() {
         .gallery-tag { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; }
         .gallery-title-text { font-family: 'Playfair Display', serif; font-size: 1rem; }
 
-        /* about */
         .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
         .about-img-wrap { aspect-ratio: 3/4; background: var(--card); border: 1px solid var(--border); position: relative; overflow: hidden; }
-        .about-img-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg,#2a1a0e,var(--gold));
-          display: flex; align-items: center; justify-content: center; font-size: 5rem; opacity: .3; }
+        .about-img-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg,#2a1a0e,var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 5rem; opacity: .3; }
         .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
         .stat { border-left: 2px solid var(--gold); padding-left: 1rem; }
         .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); }
         .stat-label { font-size: .78rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
 
-        /* testimonials */
         .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
         .testi-card { background: var(--card); border: 1px solid var(--border); padding: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
         .testi-stars { color: var(--gold); letter-spacing: .1em; }
@@ -310,17 +274,14 @@ export default function App() {
         .testi-name { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
         .testi-event { font-size: .75rem; color: var(--gold); }
 
-        /* faq */
         .faq-list { max-width: 760px; display: flex; flex-direction: column; }
         .faq-item { border-bottom: 1px solid var(--border); }
         .faq-q { width: 100%; background: none; border: none; color: var(--text); text-align: left; padding: 1.5rem 0;
-          font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; cursor: pointer; display: flex; justify-content: space-between;
-          align-items: center; gap: 1rem; }
+          font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
         .faq-q span { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; }
         .faq-a { font-size: .9rem; color: var(--muted); line-height: 1.8; padding-bottom: 1.5rem; max-height: 0; overflow: hidden; transition: max-height .3s ease; }
         .faq-a.open { max-height: 200px; }
 
-        /* contact */
         .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
         .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
         .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
@@ -333,41 +294,31 @@ export default function App() {
         .form-field label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
         .form-field input, .form-field select, .form-field textarea {
           background: var(--card); border: 1px solid var(--border); color: var(--text);
-          padding: .75rem 1rem; font-family: 'Jost', sans-serif; font-size: .9rem; outline: none;
-          transition: border-color .2s; resize: none; }
+          padding: .75rem 1rem; font-family: 'Jost', sans-serif; font-size: .9rem; outline: none; transition: border-color .2s; resize: none; }
         .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); }
         .form-field select option { background: var(--card); }
         .submit-btn { background: var(--gold); color: var(--bg); border: none; padding: 1rem 2.5rem;
-          font-family: 'Jost', sans-serif; letter-spacing: .15em; font-size: .8rem; text-transform: uppercase;
-          cursor: pointer; transition: opacity .2s; align-self: flex-start; }
+          font-family: 'Jost', sans-serif; letter-spacing: .15em; font-size: .8rem; text-transform: uppercase; cursor: pointer; transition: opacity .2s; align-self: flex-start; }
         .submit-btn:hover { opacity: .85; }
 
-        /* footer */
-        footer { border-top: 1px solid var(--border); padding: 3rem 5vw; display: flex; align-items: center;
-          justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        footer { border-top: 1px solid var(--border); padding: 3rem 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
         footer .logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); }
         footer .copy { font-size: .75rem; color: var(--muted); }
 
-        /* ── ADMIN PANEL ───────────────────────────────────── */
         .admin-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); display: flex; }
-        .admin-panel { width: min(900px, 96vw); margin: auto; background: #111009; border: 1px solid var(--border);
-          display: flex; flex-direction: column; max-height: 92vh; overflow: hidden; }
+        .admin-panel { width: min(900px, 96vw); margin: auto; background: #111009; border: 1px solid var(--border); display: flex; flex-direction: column; max-height: 92vh; overflow: hidden; }
         .admin-header { padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
         .admin-header h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--gold); }
         .admin-close { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; }
         .admin-body { display: flex; flex: 1; overflow: hidden; }
         .admin-sidebar { width: 180px; flex-shrink: 0; border-right: 1px solid var(--border); padding: 1rem 0; overflow-y: auto; }
-        .admin-tab { width: 100%; background: none; border: none; color: var(--muted); text-align: left; padding: .7rem 1.5rem;
-          font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: all .15s; }
+        .admin-tab { width: 100%; background: none; border: none; color: var(--muted); text-align: left; padding: .7rem 1.5rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: all .15s; }
         .admin-tab.active, .admin-tab:hover { color: var(--gold); background: rgba(201,169,110,.06); }
         .admin-content { flex: 1; overflow-y: auto; padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; }
 
-        /* admin form bits */
         .af-group { display: flex; flex-direction: column; gap: .4rem; }
         .af-label { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-        .af-input, .af-textarea, .af-select {
-          background: var(--card); border: 1px solid var(--border); color: var(--text);
-          padding: .6rem .9rem; font-family: 'Jost',sans-serif; font-size: .88rem; outline: none; transition: border-color .2s; width: 100%; }
+        .af-input, .af-textarea, .af-select { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: .6rem .9rem; font-family: 'Jost',sans-serif; font-size: .88rem; outline: none; transition: border-color .2s; width: 100%; }
         .af-input:focus, .af-textarea:focus, .af-select:focus { border-color: var(--gold); }
         .af-textarea { resize: vertical; min-height: 80px; }
         .af-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -375,23 +326,16 @@ export default function App() {
         .af-card-header { display: flex; align-items: center; justify-content: space-between; }
         .af-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
         .af-del-btn { background: none; border: none; color: #a04040; cursor: pointer; font-size: .9rem; }
-        .af-add-btn { background: none; border: 1px dashed var(--border); color: var(--gold); padding: .7rem; width: 100%;
-          cursor: pointer; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; transition: all .2s; }
+        .af-add-btn { background: none; border: 1px dashed var(--border); color: var(--gold); padding: .7rem; width: 100%; cursor: pointer; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; transition: all .2s; }
         .af-add-btn:hover { border-color: var(--gold); background: rgba(201,169,110,.05); }
         .af-save-bar { margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; gap: 1rem; align-items: center; }
-        .af-save-btn { background: var(--gold); color: var(--bg); border: none; padding: .7rem 2rem;
-          font-family: 'Jost',sans-serif; letter-spacing: .12em; font-size: .8rem; text-transform: uppercase; cursor: pointer; }
-        .af-reset-btn { background: none; border: 1px solid #a04040; color: #a04040; padding: .7rem 1.5rem;
-          font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+        .af-save-btn { background: var(--gold); color: var(--bg); border: none; padding: .7rem 2rem; font-family: 'Jost',sans-serif; letter-spacing: .12em; font-size: .8rem; text-transform: uppercase; cursor: pointer; }
+        .af-reset-btn { background: none; border: 1px solid #a04040; color: #a04040; padding: .7rem 1.5rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
         .af-toggle { display: flex; align-items: center; gap: .75rem; }
         .af-toggle input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; }
-        .drag-handle { cursor: grab; color: var(--muted); margin-right: .5rem; }
-
-        /* color swatch */
         .color-row { display: flex; align-items: center; gap: .75rem; }
         .color-preview { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border); }
 
-        /* responsive */
         @media(max-width:768px){
           .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
           .form-row { grid-template-columns: 1fr; }
@@ -403,11 +347,9 @@ export default function App() {
         }
       `}</style>
 
-      {/* Public site */}
       <SiteNav content={content} onAdmin={() => setAdminOpen(true)} />
       <PublicSite content={content} />
 
-      {/* Admin panel */}
       {adminOpen && (
         <AdminPanel
           content={content}
@@ -419,9 +361,6 @@ export default function App() {
   );
 }
 
-// ══════════════════════════════════════════════════════════════════════
-//  NAV
-// ══════════════════════════════════════════════════════════════════════
 function SiteNav({ content, onAdmin }) {
   return (
     <nav className="site-nav">
@@ -436,9 +375,6 @@ function SiteNav({ content, onAdmin }) {
   );
 }
 
-// ══════════════════════════════════════════════════════════════════════
-//  PUBLIC SITE
-// ══════════════════════════════════════════════════════════════════════
 function PublicSite({ content }) {
   const order = content.sectionOrder || DEFAULT_CONTENT.sectionOrder;
   const vis = content.sectionVisibility || DEFAULT_CONTENT.sectionVisibility;
@@ -472,7 +408,7 @@ function HeroSection({ content }) {
       <h1>
         {content.hero.headline} <em>{content.hero.subheadline}</em>
       </h1>
-      <p>{content.brand.location}</p>
+      <p className="tagline">{content.brand.location}</p>
       <a href={content.hero.ctaLink} className="hero-cta">{content.hero.cta}</a>
       <div className="hero-scroll-hint">
         <span />
@@ -513,10 +449,14 @@ function GallerySection({ content }) {
       <div className="gallery-grid">
         {content.gallery.map((item, i) => (
           <div key={item.id} className="gallery-item">
-            <div
-              className="gallery-img"
-              style={{ background: GALLERY_GRADIENTS[i % GALLERY_GRADIENTS.length] }}
-            />
+            {item.imageUrl ? (
+              <img src={item.imageUrl} alt={item.title} className="gallery-img" />
+            ) : (
+              <div
+                className="gallery-img"
+                style={{ background: GALLERY_GRADIENTS[i % GALLERY_GRADIENTS.length] }}
+              />
+            )}
             <div className="gallery-overlay">
               <div className="gallery-tag">{item.tag}</div>
               <div className="gallery-title-text">{item.title}</div>
@@ -543,22 +483,10 @@ function AboutSection({ content }) {
             {content.brand.bio}
           </p>
           <div className="about-stats">
-            <div className="stat">
-              <div className="stat-num">8+</div>
-              <div className="stat-label">Years of Experience</div>
-            </div>
-            <div className="stat">
-              <div className="stat-num">500+</div>
-              <div className="stat-label">Brides Transformed</div>
-            </div>
-            <div className="stat">
-              <div className="stat-num">20+</div>
-              <div className="stat-label">Cities Covered</div>
-            </div>
-            <div className="stat">
-              <div className="stat-num">100%</div>
-              <div className="stat-label">Happy Clients</div>
-            </div>
+            <div className="stat"><div className="stat-num">8+</div><div className="stat-label">Years of Experience</div></div>
+            <div className="stat"><div className="stat-num">500+</div><div className="stat-label">Brides Transformed</div></div>
+            <div className="stat"><div className="stat-num">20+</div><div className="stat-label">Cities Covered</div></div>
+            <div className="stat"><div className="stat-num">100%</div><div className="stat-label">Happy Clients</div></div>
           </div>
         </div>
       </div>
@@ -692,16 +620,7 @@ function ContactSection({ content }) {
 // ══════════════════════════════════════════════════════════════════════
 //  ADMIN PANEL
 // ══════════════════════════════════════════════════════════════════════
-const TABS = [
-  "Brand",
-  "Hero",
-  "Services",
-  "Gallery",
-  "Testimonials",
-  "FAQ",
-  "Navigation",
-  "Layout",
-];
+const TABS = ["Brand", "Hero", "Services", "Gallery", "Testimonials", "FAQ", "Navigation", "Layout"];
 
 function AdminPanel({ content, onSave, onClose }) {
   const [local, setLocal] = useState(JSON.parse(JSON.stringify(content)));
@@ -753,11 +672,8 @@ function AdminPanel({ content, onSave, onClose }) {
             {tab === "FAQ" && <FAQTab local={local} setLocal={setLocal} />}
             {tab === "Navigation" && <NavTab local={local} setLocal={setLocal} />}
             {tab === "Layout" && <LayoutTab local={local} setLocal={setLocal} />}
-
             <div className="af-save-bar">
-              <button className="af-save-btn" onClick={handleSave}>
-                {saved ? "✓ Saved!" : "Save Changes"}
-              </button>
+              <button className="af-save-btn" onClick={handleSave}>{saved ? "✓ Saved!" : "Save Changes"}</button>
               <button className="af-reset-btn" onClick={handleReset}>Reset Defaults</button>
             </div>
           </div>
@@ -766,8 +682,6 @@ function AdminPanel({ content, onSave, onClose }) {
     </div>
   );
 }
-
-// ── Admin Tabs ─────────────────────────────────────────────────────────
 
 function BrandTab({ local, update }) {
   return (
@@ -791,20 +705,16 @@ function BrandTab({ local, update }) {
         <label className="af-label">Accent / Gold Color</label>
         <div className="color-row">
           <div className="color-preview" style={{ background: local.brand.accentColor }} />
-          <input className="af-input" style={{width:"140px"}} type="text" value={local.brand.accentColor}
-            onChange={(e) => update("brand.accentColor", e.target.value)} />
-          <input type="color" value={local.brand.accentColor} style={{height:"36px",cursor:"pointer"}}
-            onChange={(e) => update("brand.accentColor", e.target.value)} />
+          <input className="af-input" style={{width:"140px"}} type="text" value={local.brand.accentColor} onChange={(e) => update("brand.accentColor", e.target.value)} />
+          <input type="color" value={local.brand.accentColor} style={{height:"36px",cursor:"pointer"}} onChange={(e) => update("brand.accentColor", e.target.value)} />
         </div>
       </div>
       <div className="af-group">
         <label className="af-label">Background Color</label>
         <div className="color-row">
           <div className="color-preview" style={{ background: local.brand.bgColor }} />
-          <input className="af-input" style={{width:"140px"}} type="text" value={local.brand.bgColor}
-            onChange={(e) => update("brand.bgColor", e.target.value)} />
-          <input type="color" value={local.brand.bgColor} style={{height:"36px",cursor:"pointer"}}
-            onChange={(e) => update("brand.bgColor", e.target.value)} />
+          <input className="af-input" style={{width:"140px"}} type="text" value={local.brand.bgColor} onChange={(e) => update("brand.bgColor", e.target.value)} />
+          <input type="color" value={local.brand.bgColor} style={{height:"36px",cursor:"pointer"}} onChange={(e) => update("brand.bgColor", e.target.value)} />
         </div>
       </div>
     </>
@@ -827,13 +737,10 @@ function HeroTab({ local, update }) {
 
 function ServicesTab({ local, setLocal }) {
   const addService = () => setLocal((p) => ({
-    ...p,
-    services: [...p.services, { id: Date.now(), title: "New Service", price: "₹0", description: "", icon: "✨" }],
+    ...p, services: [...p.services, { id: Date.now(), title: "New Service", price: "₹0", description: "", icon: "✨" }],
   }));
   const del = (id) => setLocal((p) => ({ ...p, services: p.services.filter((s) => s.id !== id) }));
-  const upd = (id, key, val) => setLocal((p) => ({
-    ...p, services: p.services.map((s) => s.id === id ? { ...s, [key]: val } : s),
-  }));
+  const upd = (id, key, val) => setLocal((p) => ({ ...p, services: p.services.map((s) => s.id === id ? { ...s, [key]: val } : s) }));
 
   return (
     <>
@@ -860,18 +767,14 @@ function ServicesTab({ local, setLocal }) {
 }
 
 function GalleryTab({ local, setLocal }) {
-  const add = () => setLocal((p) => ({
-    ...p, gallery: [...p.gallery, { id: Date.now(), title: "New Look", tag: "Bridal" }],
-  }));
+  const add = () => setLocal((p) => ({ ...p, gallery: [...p.gallery, { id: Date.now(), title: "New Look", tag: "Bridal" }] }));
   const del = (id) => setLocal((p) => ({ ...p, gallery: p.gallery.filter((g) => g.id !== id) }));
-  const upd = (id, key, val) => setLocal((p) => ({
-    ...p, gallery: p.gallery.map((g) => g.id === id ? { ...g, [key]: val } : g),
-  }));
+  const upd = (id, key, val) => setLocal((p) => ({ ...p, gallery: p.gallery.map((g) => g.id === id ? { ...g, [key]: val } : g) }));
 
   return (
     <>
       <p className="section-label" style={{marginBottom:0}}>Gallery Items</p>
-      <p style={{fontSize:".8rem",color:"var(--muted)"}}>Each card appears as a styled gradient tile. Upload real images by providing an image URL.</p>
+      <p style={{fontSize:".8rem",color:"var(--muted)"}}>Provide an image URL to show real photos, or leave blank for gradient placeholders.</p>
       {local.gallery.map((g) => (
         <div key={g.id} className="af-card">
           <div className="af-card-header">
@@ -891,13 +794,9 @@ function GalleryTab({ local, setLocal }) {
 }
 
 function TestimonialsTab({ local, setLocal }) {
-  const add = () => setLocal((p) => ({
-    ...p, testimonials: [...p.testimonials, { id: Date.now(), name: "", event: "", text: "", rating: 5 }],
-  }));
+  const add = () => setLocal((p) => ({ ...p, testimonials: [...p.testimonials, { id: Date.now(), name: "", event: "", text: "", rating: 5 }] }));
   const del = (id) => setLocal((p) => ({ ...p, testimonials: p.testimonials.filter((t) => t.id !== id) }));
-  const upd = (id, key, val) => setLocal((p) => ({
-    ...p, testimonials: p.testimonials.map((t) => t.id === id ? { ...t, [key]: val } : t),
-  }));
+  const upd = (id, key, val) => setLocal((p) => ({ ...p, testimonials: p.testimonials.map((t) => t.id === id ? { ...t, [key]: val } : t) }));
 
   return (
     <>
@@ -915,8 +814,7 @@ function TestimonialsTab({ local, setLocal }) {
           <FieldArea label="Quote" value={t.text} onChange={(v) => upd(t.id, "text", v)} />
           <div className="af-group">
             <label className="af-label">Rating (1–5)</label>
-            <input className="af-input" type="number" min={1} max={5} value={t.rating}
-              onChange={(e) => upd(t.id, "rating", Number(e.target.value))} style={{width:"80px"}} />
+            <input className="af-input" type="number" min={1} max={5} value={t.rating} onChange={(e) => upd(t.id, "rating", Number(e.target.value))} style={{width:"80px"}} />
           </div>
         </div>
       ))}
@@ -926,13 +824,9 @@ function TestimonialsTab({ local, setLocal }) {
 }
 
 function FAQTab({ local, setLocal }) {
-  const add = () => setLocal((p) => ({
-    ...p, faq: [...p.faq, { id: Date.now(), q: "", a: "" }],
-  }));
+  const add = () => setLocal((p) => ({ ...p, faq: [...p.faq, { id: Date.now(), q: "", a: "" }] }));
   const del = (id) => setLocal((p) => ({ ...p, faq: p.faq.filter((f) => f.id !== id) }));
-  const upd = (id, key, val) => setLocal((p) => ({
-    ...p, faq: p.faq.map((f) => f.id === id ? { ...f, [key]: val } : f),
-  }));
+  const upd = (id, key, val) => setLocal((p) => ({ ...p, faq: p.faq.map((f) => f.id === id ? { ...f, [key]: val } : f) }));
 
   return (
     <>
@@ -953,11 +847,7 @@ function FAQTab({ local, setLocal }) {
 }
 
 function NavTab({ local, setLocal }) {
-  const upd = (i, key, val) => setLocal((p) => {
-    const nav = [...p.nav];
-    nav[i] = { ...nav[i], [key]: val };
-    return { ...p, nav };
-  });
+  const upd = (i, key, val) => setLocal((p) => { const nav = [...p.nav]; nav[i] = { ...nav[i], [key]: val }; return { ...p, nav }; });
   const add = () => setLocal((p) => ({ ...p, nav: [...p.nav, { label: "New", href: "#" }] }));
   const del = (i) => setLocal((p) => ({ ...p, nav: p.nav.filter((_, idx) => idx !== i) }));
 
@@ -985,11 +875,7 @@ function LayoutTab({ local, setLocal }) {
   const sections = local.sectionOrder || DEFAULT_CONTENT.sectionOrder;
   const vis = local.sectionVisibility || DEFAULT_CONTENT.sectionVisibility;
 
-  const toggleVis = (s) => setLocal((p) => ({
-    ...p,
-    sectionVisibility: { ...p.sectionVisibility, [s]: !p.sectionVisibility[s] },
-  }));
-
+  const toggleVis = (s) => setLocal((p) => ({ ...p, sectionVisibility: { ...p.sectionVisibility, [s]: !p.sectionVisibility[s] } }));
   const move = (i, dir) => {
     const arr = [...sections];
     const j = i + dir;
@@ -1013,9 +899,7 @@ function LayoutTab({ local, setLocal }) {
           <span style={{fontFamily:"'Cormorant Garamond',serif",fontSize:"1rem",flex:1}}>{LABELS[s] || s}</span>
           <label className="af-toggle">
             <input type="checkbox" checked={vis[s] !== false} onChange={() => toggleVis(s)} />
-            <span style={{fontSize:".75rem",color:vis[s] !== false ? "var(--gold)" : "var(--muted)"}}>
-              {vis[s] !== false ? "Visible" : "Hidden"}
-            </span>
+            <span style={{fontSize:".75rem",color:vis[s] !== false ? "var(--gold)" : "var(--muted)"}}>{vis[s] !== false ? "Visible" : "Hidden"}</span>
           </label>
         </div>
       ))}
@@ -1023,7 +907,6 @@ function LayoutTab({ local, setLocal }) {
   );
 }
 
-// ── Reusable field components ──────────────────────────────────────────
 function Field({ label, value, onChange, type = "text" }) {
   return (
     <div className="af-group">
@@ -1032,6 +915,7 @@ function Field({ label, value, onChange, type = "text" }) {
     </div>
   );
 }
+
 function FieldArea({ label, value, onChange }) {
   return (
     <div className="af-group">
